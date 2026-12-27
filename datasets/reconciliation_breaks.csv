@@ -1,0 +1,3 @@
+run_id,utr,break_type,switch_amount,bank_amount,reason
+REC-20261225-001,UTR261200000004,MISSING_IN_BANK,12000.00,,Settled in switch ledger; absent from NPCI bank statement
+REC-20261225-001,UTR261200000008,AMOUNT_MISMATCH,75.00,25.00,Bank statement amount is 50.00 lower than switch ledger

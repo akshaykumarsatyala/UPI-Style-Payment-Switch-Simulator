@@ -1,0 +1,49 @@
+utr,client_txn_id,payer_vpa,payee_vpa,amount,status,note,created_at
+UTR261200000001,CLT-2612-00001,priya.nair@okicici,chai-point@okaxis,750.00,SETTLED,Crop advisory fee,2026-12-16 20:19:18
+UTR261200000002,CLT-2612-00002,akshay@okhdfcbank,rahul.verma@oksbi,1500.00,SETTLED,Dairy payment,2026-12-16 20:26:18
+UTR261200000003,CLT-2612-00003,ravi.teja@okpnb,venkatesh.rao@okhdfcbank,3500.00,SETTLED,Coffee,2026-12-16 20:53:18
+UTR261200000004,CLT-2612-00004,ravi.teja@okpnb,chai-point@okaxis,12000.00,SETTLED,Bus ticket,2026-12-16 20:59:18
+UTR261200000005,CLT-2612-00005,venkatesh.rao@okhdfcbank,ananya.sharma@okicici,12000.00,FAILED,Savings transfer,2026-12-16 21:19:18
+UTR261200000006,CLT-2612-00006,ananya.sharma@okicici,meera.reddy@okaxis,450.00,SETTLED,Bus ticket,2026-12-16 21:34:18
+UTR261200000007,CLT-2612-00007,meera.reddy@okaxis,krishidost.pay@oksbi,49.00,SETTLED,Coffee,2026-12-16 21:48:18
+UTR261200000008,CLT-2612-00008,priya.nair@okicici,meera.reddy@okaxis,75.00,SETTLED,Crop advisory fee,2026-12-16 22:12:18
+UTR261200000009,CLT-2612-00009,meera.reddy@okaxis,ravi.teja@okpnb,199.00,SETTLED,Savings transfer,2026-12-16 22:28:18
+UTR261200000010,CLT-2612-00010,akshay.satyala@okhdfcbank,seedmart@okkotak,6500.00,REVERSED,Dairy payment,2026-12-16 22:54:18
+UTR261200000011,CLT-2612-00011,venkatesh.rao@okhdfcbank,meera.reddy@okaxis,450.00,SETTLED,Auto fare,2026-12-16 23:00:18
+UTR261200000012,CLT-2612-00012,ravi.teja@okpnb,akshay@okhdfcbank,150.00,SETTLED,Crop advisory fee,2026-12-16 23:22:18
+UTR261200000013,CLT-2612-00013,sandeep.k@okkotak,krishidost@oksbi,49.00,SETTLED,Farmer payment,2026-12-16 23:41:18
+UTR261200000014,CLT-2612-00014,ravi.teja@okpnb,priya.nair@okicici,320.00,SETTLED,Lunch,2026-12-17 00:02:18
+UTR261200000015,CLT-2612-00015,meera.reddy@okaxis,priya.nair@okicici,2200.00,SETTLED,Rent share,2026-12-17 00:18:18
+UTR261200000016,CLT-2612-00016,rahul.verma@oksbi,meera.foods@okaxis,120.00,SETTLED,Auto fare,2026-12-17 00:24:18
+UTR261200000017,CLT-2612-00017,rahul.verma@oksbi,meera.reddy@okaxis,450.00,SETTLED,Auto fare,2026-12-17 00:44:18
+UTR261200000018,CLT-2612-00018,ananya.sharma@okicici,priya.nair@okicici,2200.00,SETTLED,Bus ticket,2026-12-17 01:08:18
+UTR261200000019,CLT-2612-00019,meera.reddy@okaxis,farmers.market@okhdfcbank,6500.00,SETTLED,Rent share,2026-12-17 01:26:18
+UTR261200000020,CLT-2612-00020,ananya.sharma@okicici,sandeep.k@okkotak,500.00,FAILED,Grocery,2026-12-17 01:43:18
+UTR261200000021,CLT-2612-00021,sandeep.k@okkotak,lakshmi.devi@okpnb,49.00,SETTLED,Bill split,2026-12-17 01:53:18
+UTR261200000022,CLT-2612-00022,akshay@okhdfcbank,farmers.market@okhdfcbank,6500.00,SETTLED,Seed purchase,2026-12-17 02:18:18
+UTR261200000023,CLT-2612-00023,meera.reddy@okaxis,priya.nair@okicici,2200.00,SETTLED,Coffee,2026-12-17 02:35:18
+UTR261200000024,CLT-2612-00024,sandeep.k@okkotak,meera.reddy@okaxis,2200.00,SETTLED,Crop advisory fee,2026-12-17 02:46:18
+UTR261200000025,CLT-2612-00025,priya.nair@okicici,chai-point@okaxis,49.00,SETTLED,Seed purchase,2026-12-17 02:57:18
+UTR261200000026,CLT-2612-00026,rahul.verma@oksbi,lakshmi.devi@okpnb,899.00,SETTLED,Bill split,2026-12-17 03:17:18
+UTR261200000027,CLT-2612-00027,akshay@okhdfcbank,akshay.satyala@okhdfcbank,199.00,SETTLED,Seed purchase,2026-12-17 03:40:18
+UTR261200000028,CLT-2612-00028,priya.nair@okicici,chaipoint.guntur@okaxis,12000.00,REVERSED,Farmer payment,2026-12-17 03:49:18
+UTR261200000029,CLT-2612-00029,lakshmi.devi@okpnb,ananya.sharma@okicici,320.00,SETTLED,Bill split,2026-12-17 04:08:18
+UTR261200000030,CLT-2612-00030,lakshmi.devi@okpnb,rahul.verma@oksbi,75.00,SETTLED,Rent share,2026-12-17 04:33:18
+UTR261200000031,CLT-2612-00031,akshay.satyala@okhdfcbank,chaipoint.guntur@okaxis,250.00,SETTLED,Rent share,2026-12-17 04:51:18
+UTR261200000032,CLT-2612-00032,akshay@okhdfcbank,akshay.satyala@okhdfcbank,75.00,SETTLED,Bus ticket,2026-12-17 04:53:18
+UTR261200000033,CLT-2612-00033,meera.reddy@okaxis,akshay.satyala@okhdfcbank,199.00,SETTLED,Fertilizer,2026-12-17 05:11:18
+UTR261200000034,CLT-2612-00034,meera.reddy@okaxis,priya.shop@okicici,199.00,FAILED,Farmer payment,2026-12-17 05:37:18
+UTR261200000035,CLT-2612-00035,akshay@okhdfcbank,ananya.sharma@okicici,899.00,SETTLED,Bill split,2026-12-17 05:55:18
+UTR261200000036,CLT-2612-00036,akshay.satyala@okhdfcbank,ananya.sharma@okicici,150.00,SETTLED,Grocery,2026-12-17 06:05:18
+UTR261200000037,CLT-2612-00037,akshay@okhdfcbank,seedmart@okkotak,199.00,SETTLED,Dairy payment,2026-12-17 06:32:18
+UTR261200000038,CLT-2612-00038,sandeep.k@okkotak,meera.reddy@okaxis,450.00,SETTLED,Auto fare,2026-12-17 06:43:18
+UTR261200000039,CLT-2612-00039,ravi.teja@okpnb,meera.reddy@okaxis,899.00,RETRY_PENDING,Fertilizer,2026-12-17 07:07:18
+UTR261200000040,CLT-2612-00040,ravi.teja@okpnb,meera.foods@okaxis,320.00,SETTLED,Fertilizer,2026-12-17 07:10:18
+UTR261200000041,CLT-2612-00041,ananya.sharma@okicici,ravi.teja@okpnb,2200.00,SETTLED,Rent share,2026-12-17 07:31:18
+UTR261200000042,CLT-2612-00042,ravi.teja@okpnb,lakshmi.devi@okpnb,320.00,RETRY_PENDING,Merchant settlement,2026-12-17 07:53:18
+UTR261200000043,CLT-2612-00043,rahul.verma@oksbi,krishidost@oksbi,250.00,SETTLED,Rent share,2026-12-17 08:05:18
+UTR261200000044,CLT-2612-00044,rahul.verma@oksbi,ravi.teja@okpnb,6500.00,SETTLED,Farmer payment,2026-12-17 08:31:18
+UTR261200000045,CLT-2612-00045,priya.nair@okicici,meera.reddy@okaxis,899.00,FAILED,Merchant settlement,2026-12-17 08:42:18
+UTR261200000046,CLT-2612-00046,akshay@okhdfcbank,priya.shop@okicici,199.00,SETTLED,Merchant settlement,2026-12-17 09:02:18
+UTR261200000047,CLT-2612-00047,sandeep.k@okkotak,akshay.satyala@okhdfcbank,899.00,SETTLED,Grocery,2026-12-17 09:10:18
+UTR261200000048,CLT-2612-00048,venkatesh.rao@okhdfcbank,akshay@okhdfcbank,75.00,SETTLED,Rent share,2026-12-17 09:39:18

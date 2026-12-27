@@ -1,0 +1,19 @@
+vpa,account_no,handle_type,merchant_category
+akshay.satyala@okhdfcbank,HDFC0000000001,PERSONAL,
+akshay@okhdfcbank,HDFC0000000001,PERSONAL,
+priya.nair@okicici,ICICI0000000002,PERSONAL,
+rahul.verma@oksbi,SBIN0000000003,PERSONAL,
+meera.reddy@okaxis,AXIS0000000004,PERSONAL,
+sandeep.k@okkotak,KOTAK0000000005,PERSONAL,
+lakshmi.devi@okpnb,PUNB0000000006,PERSONAL,
+venkatesh.rao@okhdfcbank,HDFC0000000007,PERSONAL,
+ananya.sharma@okicici,ICICI0000000008,PERSONAL,
+krishidost@oksbi,SBIN0000000009,MERCHANT,Agri Technology
+chai-point@okaxis,AXIS0000000010,MERCHANT,Food & Beverage
+seedmart@okkotak,KOTAK0000000011,MERCHANT,Agriculture Retail
+ravi.teja@okpnb,PUNB0000000012,PERSONAL,
+krishidost.pay@oksbi,SBIN0000000009,MERCHANT,Agri Technology
+chaipoint.guntur@okaxis,AXIS0000000010,MERCHANT,Food & Beverage
+farmers.market@okhdfcbank,HDFC0000000001,MERCHANT,Marketplace
+priya.shop@okicici,ICICI0000000002,MERCHANT,Retail
+meera.foods@okaxis,AXIS0000000010,MERCHANT,Food & Beverage

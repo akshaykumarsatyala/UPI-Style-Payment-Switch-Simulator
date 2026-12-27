@@ -1,0 +1,13 @@
+account_no,bank_code,holder_name,balance,phone,email,kyc_status
+HDFC0000000001,HDFC,Akshay Kumar Satyala,84520.5,8143960739,akshaysatyala@gmail.com,VERIFIED
+ICICI0000000002,ICICI,Priya Nair,62340.0,9876543210,priya.nair@example.in,VERIFIED
+SBIN0000000003,SBI,Rahul Verma,31275.25,9123456780,rahul.verma@example.in,VERIFIED
+AXIS0000000004,AXIS,Meera Reddy,98210.75,9700123456,meera.reddy@example.in,VERIFIED
+KOTAK0000000005,KOTAK,Sandeep Kumar,15400.0,9988776655,sandeep.k@example.in,VERIFIED
+PUNB0000000006,PNB,Lakshmi Devi,27650.4,9333344444,lakshmi.devi@example.in,VERIFIED
+HDFC0000000007,HDFC,Venkatesh Rao,45200.0,9444455555,venkatesh.rao@example.in,VERIFIED
+ICICI0000000008,ICICI,Ananya Sharma,53180.9,9000011111,ananya.sharma@example.in,VERIFIED
+SBIN0000000009,SBI,KrishiDost Agri Tech Pvt Ltd,218900.0,8666677777,ops@krishidost.in,VERIFIED
+AXIS0000000010,AXIS,Chai Point Coffee,76400.0,8888899999,billing@chaipoint.in,VERIFIED
+KOTAK0000000011,KOTAK,Narasaraopet Seed Mart,48950.0,7777788888,sales@seedmart.in,VERIFIED
+PUNB0000000012,PNB,Ravi Teja,11200.0,9666688888,ravi.teja@example.in,VERIFIED
