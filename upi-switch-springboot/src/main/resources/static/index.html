@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKVORA · UPI Payment Switch</title>
+  <link rel="icon" type="image/png" href="/assets/akvora-favicon.png?v=akvora1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=akvora1" />
+</head>
+<body>
+  <!-- Sticky AKVORA Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <button type="button" class="brand" id="brandHome" aria-label="AKVORA UPI Switch Home">
+        <span class="brand-logo-wrap">
+          <img src="/assets/akvora-mark.png?v=akvora1" alt="AKVORA emblem" class="brand-mark-img" />
+        </span>
+        <span class="brand-stack">
+          <span class="brand-word">AKVORA</span>
+          <span class="brand-sub">UPI SWITCH</span>
+        </span>
+      </button>
+
+      <nav class="top-nav" id="topNav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-view="overview">Overview</button>
+        <button type="button" class="nav-link" data-view="payments">Payments <span class="nav-badge" id="navTxnCount">0</span></button>
+        <button type="button" class="nav-link" data-view="stream">Events</button>
+        <button type="button" class="nav-link" data-view="reconciliation">Reconciliation <span class="nav-badge alert hidden" id="navBreakCount">0</span></button>
+        <button type="button" class="nav-link" data-view="ledger">Ledger</button>
+        <button type="button" class="nav-link" data-view="settlements">Settlements</button>
+        <button type="button" class="nav-link" data-view="directory">Directory</button>
+        <button type="button" class="nav-link" data-view="simulator">Simulator</button>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" id="searchTrigger" class="search-trigger" title="Search (Ctrl+K or /)">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Search</span>
+          <kbd>/</kbd>
+        </button>
+
+        <span id="liveBadge" class="live-status" title="Live PostgreSQL & Kafka feed">
+          <span class="pulse-dot"></span>
+          <span id="liveLabel">Live</span>
+        </span>
+
+        <button type="button" id="themeToggle" class="icon-btn" title="Toggle warm paper / night ink" aria-label="Toggle theme">
+          <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <button type="button" id="quickPayBtn" class="btn-cobalt">Send Payment</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Toast -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- VIEW 1: OVERVIEW (Editorial Dynamic Manifesto Dashboard) -->
+    <section class="view active" id="view-overview">
+      <!-- Dynamic Hero Headline -->
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span id="heroInfra">PostgreSQL 16 connected · Kafka KRaft · 6 topics</span>
+          </div>
+          <h1 class="display-xl" id="heroHeadline">
+            Clearing payments in real time, <em>without the black box.</em>
+          </h1>
+          <p class="hero-sub" id="heroSub">
+            Loading live ledger telemetry from PostgreSQL…
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-cobalt lg" data-nav="payments">Initiate a live transfer →</button>
+            <button type="button" class="btn-outline lg" id="heroReconBtn">Run reconciliation check</button>
+            <span class="hero-clock mono" id="clock">--:--:--</span>
+          </div>
+        </div>
+
+        <!-- Compact AKVORA Verdict Card -->
+        <aside class="verdict-card">
+          <div class="verdict-brand-bar">
+            <img src="/assets/akvora-logo-full.png?v=akvora1" alt="AKVORA Group — Building a Better Tomorrow" class="verdict-logo" />
+          </div>
+          <div class="gold-spear" aria-hidden="true"></div>
+          <div class="verdict-label">Terminal Settlement Rate</div>
+          <div class="verdict-number" id="verdictRate">—%</div>
+          <div class="mini-progress" aria-label="Status share bar">
+            <div class="mini-seg settled" id="segSettled"></div>
+            <div class="mini-seg reversed" id="segReversed"></div>
+            <div class="mini-seg failed" id="segFailed"></div>
+            <div class="mini-seg pending" id="segPending"></div>
+          </div>
+          <div class="verdict-meta">
+            <span><strong id="verdictSettled">0</strong> settled</span>
+            <span><strong id="verdictFailed">0</strong> failed</span>
+            <span><strong id="verdictReversed">0</strong> reversed</span>
+          </div>
+          <div class="verdict-divider"></div>
+          <div class="verdict-foot">
+            <span>DB Ping</span>
+            <span class="mono" id="dbLatencyText">—</span>
+          </div>
+          <div class="verdict-foot">
+            <span>Bank Sim Latency</span>
+            <span class="mono" id="simLatencyText">—</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Dynamic Live Flow Pipeline Strip -->
+      <section class="pipeline-card" aria-label="Live switch pipeline">
+        <div class="pipeline-head">
+          <span class="mono-label">Live Switch Pipeline</span>
+          <span class="pipeline-hint">Click any stage to inspect it</span>
+        </div>
+        <div class="pipeline-track">
+          <button type="button" class="pipe-node" data-nav="payments">
+            <span class="pipe-step">01</span>
+            <span class="pipe-title">Idempotent API</span>
+            <span class="pipe-stat" id="pipeTxns">0 txns</span>
+          </button>
+          <div class="pipe-connector" aria-hidden="true"><span class="pipe-pulse"></span></div>
+          <button type="button" class="pipe-node" data-nav="stream">
+            <span class="pipe-step">02</span>
+            <span class="pipe-title">Kafka Event Bus</span>
+            <span class="pipe-stat" id="pipeTopics">6 topics</span>
+          </button>
+          <div class="pipe-connector" aria-hidden="true"><span class="pipe-pulse delay-1"></span></div>
+          <button type="button" class="pipe-node" data-nav="simulator">
+            <span class="pipe-step">03</span>
+            <span class="pipe-title">Bank Host Sim</span>
+            <span class="pipe-stat" id="pipeBank">15% fault</span>
+          </button>
+          <div class="pipe-connector" aria-hidden="true"><span class="pipe-pulse delay-2"></span></div>
+          <button type="button" class="pipe-node" data-nav="ledger">
+            <span class="pipe-step">04</span>
+            <span class="pipe-title">Double-Entry Ledger</span>
+            <span class="pipe-stat" id="pipeLedger">0 rows</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Minimal 4-Card Metric Strip -->
+      <div class="stat-grid" id="statGrid"></div>
+
+      <!-- Analytics Row -->
+      <div class="grid-2-wide">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="display-sm">Volume by remitting bank</h2>
+              <p class="card-sub">Click a bank bar to filter live transactions instantly.</p>
+            </div>
+            <span class="meta-pill">Settled INR</span>
+          </div>
+          <div id="bankVolumeChart" class="bank-chart"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="display-sm">Outcome split</h2>
+              <p class="card-sub">PostgreSQL real-time state count.</p>
+            </div>
+          </div>
+          <div class="donut-layout">
+            <div id="statusDonut" class="donut-wrap"></div>
+            <div id="statusLegend" class="donut-legend"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Recent Activity Row -->
+      <div class="grid-2-wide">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="display-sm">Latest switch transfers</h2>
+              <p class="card-sub">Select any row to open the lifecycle &amp; ledger inspector.</p>
+            </div>
+            <button type="button" class="text-link" data-nav="payments">All payments →</button>
+          </div>
+          <div class="table-wrap">
+            <table id="overviewTxnTable">
+              <thead>
+                <tr>
+                  <th>UTR</th>
+                  <th>Route</th>
+                  <th class="num">Amount</th>
+                  <th>Status</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="display-sm">Event pulse</h2>
+              <p class="card-sub">Projected from <code>upi.payment.events</code>.</p>
+            </div>
+            <button type="button" class="text-link" data-nav="stream">Full stream →</button>
+          </div>
+          <div id="overviewEvents" class="event-feed"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PAYMENTS -->
+    <section class="view" id="view-payments">
+      <div class="page-head">
+        <div>
+          <h1 class="display-lg">Payments</h1>
+          <p class="page-sub">Initiate idempotent transfers and trace every settlement end-to-end.</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn-outline" id="exportTxnsCsv">Export CSV</button>
+          <button type="button" class="btn-outline" id="refreshTxns">Refresh</button>
+        </div>
+      </div>
+
+      <div class="split-payments">
+        <article class="card sticky-panel">
+          <div class="card-head">
+            <div>
+              <h2 class="display-sm">New transfer</h2>
+              <p class="card-sub">Pessimistic-locked · Kafka async</p>
+            </div>
+          </div>
+          <form id="payForm" class="form-stack">
+            <div class="field">
+              <label for="clientTxnId">Client Transaction ID</label>
+              <div class="inline-row">
+                <input id="clientTxnId" required maxlength="80" pattern="[A-Za-z0-9._:-]+" />
+                <button type="button" class="btn-outline" id="regenTxn">New</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="payerVpa">Payer VPA</label>
+              <select id="payerVpa" required></select>
+            </div>
+            <div class="field">
+              <label for="payeeVpa">Payee VPA</label>
+              <select id="payeeVpa" required></select>
+            </div>
+            <div class="field">
+              <label for="amount">Amount (INR)</label>
+              <input id="amount" type="number" min="1" max="10000000" step="0.01" value="250.00" required />
+            </div>
+            <div class="field">
+              <label for="note">Note</label>
+              <input id="note" maxlength="200" placeholder="What is this payment for?" value="Editorial demo transfer" />
+            </div>
+            <button type="submit" class="btn-cobalt full lg">Send through switch</button>
+          </form>
+          <div id="payResult" class="callout hidden"></div>
+          <p class="helper-text">
+            Replay the same <strong>Client ID</strong> for idempotency. Use a new ID with identical payer, payee, and amount within 120s to trigger HTTP <code>409</code> content dedupe.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="filter-bar">
+            <div class="filter-pills" id="statusPills">
+              <button type="button" class="pill active" data-status="">All</button>
+              <button type="button" class="pill" data-status="SETTLED">Settled</button>
+              <button type="button" class="pill" data-status="INITIATED">Initiated</button>
+              <button type="button" class="pill" data-status="RETRY_PENDING">Retrying</button>
+              <button type="button" class="pill" data-status="FAILED">Failed</button>
+              <button type="button" class="pill" data-status="REVERSED">Reversed</button>
+            </div>
+            <div class="filter-right">
+              <span id="activeBankFilter" class="active-chip hidden"></span>
+              <input id="txnSearch" type="search" class="inline-search" placeholder="Filter UTR, VPA, bank…" />
+            </div>
+          </div>
+
+          <div class="table-wrap tall">
+            <table id="txnTable">
+              <thead>
+                <tr>
+                  <th>UTR</th>
+                  <th>Payer → Payee</th>
+                  <th class="num">Amount</th>
+                  <th>Status</th>
+                  <th class="num">Retries</th>
+                  <th>Created</th>
+                  <th class="num">Inspect</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LIVE EVENTS -->
+    <section class="view" id="view-stream">
+      <div class="page-head">
+        <div>
+          <h1 class="display-lg">Event stream</h1>
+          <p class="page-sub">Every state transition emitted to Kafka and projected into PostgreSQL.</p>
+        </div>
+        <span class="meta-pill" id="eventCountChip">0 events</span>
+      </div>
+      <article class="card">
+        <div class="table-wrap tall">
+          <table id="eventTable">
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>UTR / Run</th>
+                <th>Event</th>
+                <th>Source</th>
+                <th>Status</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 4: RECONCILIATION -->
+    <section class="view" id="view-reconciliation">
+      <div class="page-head">
+        <div>
+          <h1 class="display-lg">Reconciliation</h1>
+          <p class="page-sub">Compare switch debit ledger rows against bank clearing statements.</p>
+        </div>
+        <button type="button" class="btn-cobalt lg" id="runRecon">Run reconciliation</button>
+      </div>
+      <div id="reconResult" class="callout hidden"></div>
+
+      <article class="card space-bottom">
+        <div class="card-head">
+          <h2 class="display-sm">Recent runs</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="reconRuns">
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Time</th>
+                <th class="num">Switch</th>
+                <th class="num">Bank</th>
+                <th class="num">Matched</th>
+                <th class="num">Breaks</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2 class="display-sm">Flagged breaks</h2>
+          <span class="meta-pill" id="openBreaksChip">0 open</span>
+        </div>
+        <div class="table-wrap">
+          <table id="reconBreaks">
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>UTR</th>
+                <th>Break type</th>
+                <th class="num">Switch ₹</th>
+                <th class="num">Bank ₹</th>
+                <th>Reason</th>
+                <th>State</th>
+                <th class="num">Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 5: LEDGER -->
+    <section class="view" id="view-ledger">
+      <div class="page-head">
+        <div>
+          <h1 class="display-lg">Double-entry ledger</h1>
+          <p class="page-sub">Every settled payment posts balanced DR payer and CR payee records.</p>
+        </div>
+        <div class="head-actions">
+          <span class="meta-pill" id="ledgerBalanceChip">Checking…</span>
+          <button type="button" class="btn-outline" id="exportLedgerCsv">Export CSV</button>
+        </div>
+      </div>
+      <article class="card">
+        <div class="table-wrap tall">
+          <table id="ledgerTable">
+            <thead>
+              <tr>
+                <th>Entry ID</th>
+                <th>UTR</th>
+                <th>Account</th>
+                <th>Bank</th>
+                <th>Side</th>
+                <th class="num">Amount</th>
+                <th>Type</th>
+                <th>Timestamp</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 6: SETTLEMENTS -->
+    <section class="view" id="view-settlements">
+      <div class="page-head">
+        <div>
+          <h1 class="display-lg">Settlements</h1>
+          <p class="page-sub">Group unsettled debit entries into per-bank settlement windows.</p>
+        </div>
+        <button type="button" class="btn-cobalt lg" id="runSettlement">Create settlement batches</button>
+      </div>
+      <div id="settlementResult" class="callout hidden"></div>
+      <article class="card">
+        <div class="table-wrap">
+          <table id="settlementTable">
+            <thead>
+              <tr>
+                <th>Batch ID</th>
+                <th>Bank</th>
+                <th class="num">Net Amount</th>
+                <th class="num">Transactions</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- VIEW 7: DIRECTORY -->
+    <section class="view" id="view-directory">
+      <div class="page-head">
+        <div>
+          <h1 class="display-lg">Banks &amp; handles</h1>
+          <p class="page-sub">Participating institutions, PII-masked accounts, and active VPAs.</p>
+        </div>
+        <span class="meta-pill">PII Masked</span>
+      </div>
+      <div class="grid-2-equal">
+        <article class="card">
+          <div id="directoryAccounts"></div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <h2 class="display-sm">UPI handles (VPAs)</h2>
+          </div>
+          <div class="table-wrap tall">
+            <table id="vpaTable">
+              <thead>
+                <tr>
+                  <th>VPA</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th class="num">Account ID</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 8: SIMULATOR -->
+    <section class="view" id="view-simulator">
+      <div class="page-head">
+        <div>
+          <h1 class="display-lg">Bank simulator</h1>
+          <p class="page-sub">Deterministic failure injection and active Kafka topic topology.</p>
+        </div>
+      </div>
+      <div class="grid-2-equal">
+        <article class="card">
+          <div class="card-head">
+            <h2 class="display-sm">Host behavior knobs</h2>
+          </div>
+          <form id="configForm" class="form-stack">
+            <div class="field">
+              <label for="failureRate">Failure rate (<strong class="mono" id="frLabel">0.15</strong>)</label>
+              <input id="failureRate" type="range" min="0" max="1" step="0.05" value="0.15" />
+            </div>
+            <div class="field">
+              <label for="latencyMs">Bank latency (ms)</label>
+              <input id="latencyMs" type="number" min="0" max="5000" step="50" value="180" />
+            </div>
+            <label class="checkbox-row" for="forceFailure">
+              <input id="forceFailure" type="checkbox" />
+              <span>Force next initial bank attempt to decline</span>
+            </label>
+            <div class="field">
+              <label for="forcedUtr">Force timeout for specific UTR</label>
+              <input id="forcedUtr" maxlength="40" placeholder="UTR..." />
+            </div>
+            <button type="submit" class="btn-cobalt lg">Apply configuration</button>
+          </form>
+          <div id="configResult" class="callout hidden"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 class="display-sm">Active Kafka topics</h2>
+            <span class="meta-pill">KRaft · localhost:9092</span>
+          </div>
+          <ul id="topicList" class="topic-list"></ul>
+          <p class="helper-text">
+            Retries follow exponential backoff (<code>2s</code>, <code>4s</code>, <code>6s</code>) via <code>upi.payment.retries</code>. Settlements use <code>PESSIMISTIC_WRITE</code> locks in ascending account order to prevent double-spends and deadlocks.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- AKVORA Brand Footer -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="/assets/akvora-mark.png?v=akvora1" alt="AKVORA" class="footer-mark" />
+      <span><strong>AKVORA GROUP</strong> · Building a Better Tomorrow · UPI Payment Switch</span>
+    </div>
+    <span id="footerStatus" class="mono">Localhost · No login required</span>
+  </footer>
+
+  <!-- Command Palette / Quick Search Modal -->
+  <div id="cmdBackdrop" class="overlay-backdrop hidden"></div>
+  <div id="cmdModal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Quick search and jump">
+    <div class="cmd-input-wrap">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="cmdInput" type="text" placeholder="Search UTR, VPA, or jump to a section…" autocomplete="off" />
+      <kbd>ESC</kbd>
+    </div>
+    <div id="cmdResults" class="cmd-results"></div>
+  </div>
+
+  <!-- Slide-Over Transaction Inspector Drawer -->
+  <div id="drawerBackdrop" class="overlay-backdrop hidden"></div>
+  <aside id="detailDrawer" class="drawer hidden" aria-label="Transaction inspector" aria-modal="true" role="dialog"></aside>
+
+  <script src="/app.js?v=akvora1"></script>
+</body>
+</html>
