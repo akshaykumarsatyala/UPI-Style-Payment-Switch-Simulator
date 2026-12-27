@@ -1,0 +1,10 @@
+tools/archives/
+tools/jdk-21/
+tools/maven/
+tools/postgresql/
+tools/kafka/
+tools/pgdata/
+tools/kafka-data/
+logs/
+upi-switch-springboot/target/
+*.pid
